@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2eb">
+  <title>어서오세요</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Pretendard, "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1e332d;
+      background: #f5f2eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 12% 14%, rgba(194, 213, 181, .55), transparent 35%),
+        radial-gradient(ellipse at 87% 83%, rgba(238, 205, 169, .48), transparent 32%),
+        #f5f2eb;
+    }
+    main {
+      width: min(100%, 520px);
+      padding: clamp(32px, 8vw, 62px);
+      border: 1px solid rgba(30, 51, 45, .09);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .76);
+      box-shadow: 0 24px 70px rgba(48, 62, 51, .09);
+      text-align: center;
+    }
+    .mark {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 28px;
+      border-radius: 18px;
+      color: #f9f8f2;
+      background: #466b57;
+      font-size: 25px;
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #718278;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 7vw, 42px);
+      line-height: 1.3;
+      letter-spacing: -.06em;
+    }
+    .description {
+      margin: 14px 0 34px;
+      color: #78847c;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    form { text-align: left; }
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .fields { display: flex; gap: 10px; }
+    input {
+      min-width: 0;
+      flex: 1;
+      height: 54px;
+      padding: 0 16px;
+      border: 1px solid #d9dfd7;
+      border-radius: 13px;
+      outline: none;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input::placeholder { color: #aab2ab; }
+    input:focus { border-color: #6b9277; box-shadow: 0 0 0 4px rgba(107, 146, 119, .14); }
+    button {
+      min-width: 104px;
+      height: 54px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 13px;
+      background: #466b57;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    button:hover { background: #355743; transform: translateY(-1px); }
+    button:focus-visible { outline: 3px solid #a8c4a9; outline-offset: 3px; }
+    #greeting {
+      min-height: 28px;
+      margin: 23px 0 0;
+      color: #466b57;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    #greeting:empty { min-height: 0; margin: 0; }
+    @media (max-width: 380px) {
+      .fields { flex-direction: column; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">✳</div>
+    <p class="eyebrow">A WARM WELCOME</p>
+    <h1>반가워요</h1>
+    <p class="description">이름을 입력하고 따뜻한 인사를 받아보세요.</p>
+    <form id="welcome-form">
+      <label for="name">이름</label>
+      <div class="fields">
+        <input id="name" name="name" type="text" placeholder="이름을 입력해 주세요" autocomplete="name" required maxlength="40">
+        <button type="submit">인사받기</button>
+      </div>
+    </form>
+    <p id="greeting" aria-live="polite"></p>
+  </main>
+  <script>
+    const form = document.querySelector('#welcome-form');
+    const nameInput = document.querySelector('#name');
+    const greeting = document.querySelector('#greeting');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+      if (!name) {
+        nameInput.focus();
+        return;
+      }
+      greeting.textContent = `${name} 님, 어서오세요`;
+    });
+  </script>
+</body>
+</html>

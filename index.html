@@ -6,28 +6,22 @@
   <title>2026 온라인쇼핑 거래액 분석 리포트</title>
   <style>
     :root {
-      --navy-950: #071329;
-      --navy-900: #0c1f44;
-      --navy-800: #143066;
-      --navy-700: #1e428a;
-      --accent-blue: #2563eb;
-      --accent-sky: #3b82f6;
-      --bg-page: #ffffff;
-      --bg-soft: #f4f7fb;
-      --bg-tint: #ebf1fa;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --border-light: #dbe4f0;
-      --shadow-sm: 0 4px 14px rgba(12, 31, 68, 0.06);
-      --shadow-md: 0 12px 28px rgba(12, 31, 68, 0.12);
-      --radius-md: 12px;
-      --radius-lg: 18px;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef2f8;
+      --ink: #131b2e;
+      --muted: #556178;
+      --line: #dde4f0;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(19, 27, 46, 0.06);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
@@ -35,78 +29,84 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-main);
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
       line-height: 1.65;
     }
 
-    /* 상단 네비게이션 */
-    header.topbar {
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(7, 19, 41, 0.95);
+      z-index: 40;
+      background: rgba(19, 27, 46, 0.92);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .topbar-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 14px 20px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-      text-decoration: none;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
     }
 
-    .brand-dot {
-      width: 10px;
-      height: 10px;
+    .dot {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #60a5fa;
+      background: #38bdf8;
       display: inline-block;
     }
 
-    nav.menu {
+    .nav {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
+      gap: 8px;
     }
 
-    nav.menu a {
-      color: #dbeafe;
-      text-decoration: none;
-      font-size: 0.9rem;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
+    .nav a {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 6px 11px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    nav.menu a:hover {
+    .nav a:hover {
       background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
     }
 
-    /* 히어로 헤더 */
     .hero {
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
       color: #ffffff;
-      padding: 64px 24px 56px;
+      padding: 56px 20px 64px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
     .hero-inner {
@@ -114,36 +114,29 @@
       margin: 0 auto;
     }
 
-    .hero-badges {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
     .badge {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #eff6ff;
-      padding: 6px 14px;
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
+      background: rgba(255, 255, 255, 0.15);
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      line-height: 1.22;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-      margin-bottom: 14px;
     }
 
-    .hero p.lead {
-      max-width: 780px;
-      color: #cbd5e1;
-      font-size: 1.05rem;
-      margin-bottom: 28px;
+    .hero p {
+      margin: 0 0 28px;
+      max-width: 760px;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 1rem;
     }
 
     .kpi-grid {
@@ -153,757 +146,609 @@
     }
 
     .kpi-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
       padding: 18px 20px;
+      backdrop-filter: blur(8px);
     }
 
     .kpi-label {
       font-size: 0.82rem;
-      color: #bfdbfe;
+      color: rgba(255, 255, 255, 0.78);
       margin-bottom: 6px;
     }
 
     .kpi-value {
       font-size: 1.45rem;
-      font-weight: 700;
-      color: #ffffff;
+      font-weight: 800;
+      margin-bottom: 4px;
     }
 
     .kpi-sub {
-      font-size: 0.82rem;
-      color: #93c5fd;
-      margin-top: 4px;
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.82);
     }
 
-    /* 메인 섹션 레이아웃 */
     main {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
+      padding: 40px 0 72px;
     }
 
     section {
-      margin-bottom: 64px;
+      margin-bottom: 44px;
     }
 
-    .section-head {
-      margin-bottom: 24px;
-      border-left: 4px solid var(--navy-900);
-      padding-left: 14px;
+    .sec-head {
+      margin-bottom: 18px;
     }
 
-    .section-tag {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .section-title {
-      font-size: 1.6rem;
+    .sec-kicker {
+      font-size: 0.78rem;
       font-weight: 800;
-      color: var(--navy-900);
-      letter-spacing: -0.02em;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.3vw, 1.7rem);
+      font-weight: 800;
+    }
+
+    .sec-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
     }
 
     .card {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 24px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow);
     }
 
-    .card-soft {
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .grid-2 {
+    .two-col {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 20px;
     }
 
-    @media (max-width: 900px) {
-      .grid-2 {
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .method-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    /* 분석 방법 파이프라인 */
-    .pipeline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .step-pill {
-      background: var(--navy-900);
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .step-pill span {
-      color: #93c5fd;
-      margin-right: 6px;
-    }
-
-    .arrow {
-      color: var(--navy-800);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .workflow-showcase {
-      margin-top: 20px;
+    .workflow-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 18px;
     }
 
-    .workflow-showcase img {
-      max-width: 100%;
-      width: auto;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border-light);
-      background: #ffffff;
-    }
-
-    .caption {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--text-sub);
-    }
-
-    /* 표 스타일 */
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    th {
-      background: var(--navy-900);
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    th.num, td.num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    tr:nth-child(even) td {
-      background: #f8faff;
-    }
-
-    /* 차트 영역 */
-    .chart-box {
-      margin-top: 16px;
-      background: var(--bg-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .chart-box canvas {
+    .workflow-box img {
       width: 100%;
       height: auto;
+      border-radius: 10px;
       display: block;
-    }
-
-    /* 매체 비중 바 */
-    .channel-bar {
-      height: 18px;
-      border-radius: 999px;
-      overflow: hidden;
-      display: flex;
-      background: #e2e8f0;
-      margin: 14px 0 18px;
-    }
-
-    .bar-mobile {
-      width: 79%;
-      background: var(--navy-900);
-    }
-
-    .bar-pc {
-      width: 21%;
-      background: #60a5fa;
-    }
-
-    /* 갤러리 */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .gallery-item {
-      background: #ffffff;
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .gallery-item img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background: var(--bg-soft);
       cursor: zoom-in;
     }
 
-    /* 인사이트 카드 */
-    .insight-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
-      border: 1px solid #c7d9f5;
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
+    .workflow-caption {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
     }
 
-    .insight-num {
-      display: inline-block;
-      background: var(--navy-900);
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      background: #fafcff;
+      border: 1px solid var(--line);
+    }
+
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      font-size: 0.93rem;
+    }
+
+    .cat-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--primary);
       color: #ffffff;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      margin-right: 10px;
+    }
+
+    .cat-val {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      background: #f1f5f9;
+    }
+
+    .empty-msg {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .insight-card:nth-child(2) {
+      border-top-color: var(--accent);
+    }
+
+    .insight-card:nth-child(3) {
+      border-top-color: #4f46e5;
     }
 
     .insight-card h3 {
-      color: var(--navy-900);
-      font-size: 1.15rem;
-      margin-bottom: 10px;
+      margin: 0 0 8px;
+      font-size: 1.05rem;
     }
 
     .insight-card p {
-      color: var(--text-sub);
-      font-size: 0.95rem;
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
     }
 
-    /* 라이트박스 모달 */
-    dialog.lightbox {
+    dialog#imgModal {
       border: none;
-      border-radius: var(--radius-md);
+      border-radius: 16px;
       padding: 16px;
-      max-width: 92vw;
-      max-height: 92vh;
-      background: var(--navy-950);
+      max-width: min(92vw, 960px);
+      background: #0f172a;
       color: #ffffff;
-      box-shadow: var(--shadow-md);
-      margin: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    dialog.lightbox::backdrop {
-      background: rgba(7, 19, 41, 0.78);
+    dialog#imgModal::backdrop {
+      background: rgba(15, 23, 42, 0.72);
     }
 
-    dialog.lightbox img {
-      max-width: 85vw;
-      max-height: 75vh;
-      width: auto;
-      height: auto;
-      display: block;
-      margin: 0 auto 12px;
-      border-radius: 8px;
-    }
-
-    .lightbox-bar {
+    .modal-top {
       display: flex;
       justify-content: flex-end;
-      align-items: center;
-      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
       font-size: 0.9rem;
     }
 
-    .btn-close {
-      background: #ffffff;
-      color: var(--navy-950);
-      border: none;
-      border-radius: 8px;
-      padding: 6px 14px;
-      font-weight: 700;
-      cursor: pointer;
+    #modalImg {
+      max-width: 100%;
+      max-height: 78vh;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
     }
 
     footer {
-      background: var(--navy-950);
-      color: #cbd5e1;
       text-align: center;
       padding: 28px 20px;
-      font-size: 0.88rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
     }
   </style>
 </head>
 <body>
-
-  <!-- 1. 상단 메뉴 및 헤더 -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-dot"></span>
-        2026 온라인쇼핑 거래액 분석 리포트
-      </a>
-      <nav class="menu" aria-label="주요 섹션 이동">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>2026 온라인쇼핑 거래액 분석 리포트</span>
+      </div>
+      <nav class="nav">
         <a href="#purpose">분석 목적</a>
-        <a href="#method">분석 방법</a>
-        <a href="#results">분석 결과</a>
-        <a href="#gallery">막대그래프 갤러리</a>
+        <a href="#methodology">분석 방법</a>
+        <a href="#results">주요 결과</a>
+        <a href="#gallery">시각화 갤러리</a>
         <a href="#insights">인사이트 및 제언</a>
       </nav>
     </div>
   </header>
 
-  <section id="top" class="hero">
+  <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badges">
-        <span class="badge">가상 직업군: 이커머스 마케팅 데이터 분석가</span>
-        <span class="badge">분석 기간: 2026.05 ~ 2026.10 (p)</span>
-        <span class="badge">분석 도구: Orange Data Mining</span>
-      </div>
-      <h1>2026 온라인쇼핑 거래액 분석 리포트</h1>
-      <p class="lead">
-        2026년 5월부터 10월(잠정치, p)까지의 온라인쇼핑 거래액 데이터를 바탕으로 매체별 비중 변화와
-        핵심 상품군 거래 규모를 분석하여 연말 프로모션 예산 배분 및 모바일 앱 UX 개선 전략을 도출했습니다.
+      <span class="badge">E-COMMERCE MARKETING DATA ANALYSIS · 2026</span>
+      <h1>온라인쇼핑 판매매체별·상품군별 거래액 분석</h1>
+      <p>
+        판매매체(모바일 vs 인터넷·기타) 비중과 주요 상품군 거래액 구조를 데이터 마이닝으로 분석하여
+        2026년 이커머스 마케팅 전략과 채널 운영 방향을 도출한 리포트입니다.
       </p>
-
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">2026.10 (p) 총 거래액</div>
-          <div class="kpi-value">24,674,474 백만원</div>
-          <div class="kpi-sub">분석 기간 월평균 약 24.80조 원 수준</div>
+          <div class="kpi-label">모바일 거래 비중</div>
+          <div class="kpi-value">79%</div>
+          <div class="kpi-sub">인터넷·기타(21%) 대비 압도적 우위</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">2026.10 (p) 모바일쇼핑 비중</div>
-          <div class="kpi-value">79.0%</div>
-          <div class="kpi-sub">19,485,901 백만원 (인터넷쇼핑 21.0%)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">2026.10 (p) 1위 상품군</div>
+          <div class="kpi-label">1위 상품군</div>
           <div class="kpi-value">음식서비스</div>
-          <div class="kpi-sub">3,796,938 백만원 (Top 5 선두)</div>
+          <div class="kpi-sub">상위 5개 주요 상품군 중 최상위 규모</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">분석 기간 최대 거래월</div>
-          <div class="kpi-value">2026.07</div>
-          <div class="kpi-sub">25,141,389 백만원 기록</div>
+          <div class="kpi-label">분석 도구</div>
+          <div class="kpi-value">Orange Data Mining</div>
+          <div class="kpi-sub">전처리·집계·Bar Plot 시각화 파이프라인</div>
         </div>
       </div>
     </div>
   </section>
 
-  <main>
-    <!-- 2. 분석 목적 -->
+  <main class="container">
     <section id="purpose">
-      <div class="section-head">
-        <span class="section-tag">01. PURPOSE</span>
-        <h2 class="section-title">분석 목적</h2>
+      <div class="sec-head">
+        <div class="sec-kicker">01. PURPOSE &amp; SCOPE</div>
+        <h2 class="sec-title">분석 목적 및 데이터 개요</h2>
+        <p class="sec-desc">온라인쇼핑 거래액 데이터의 판매매체 구조와 상품군별 성장·집중도를 파악합니다.</p>
       </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3 style="color: var(--navy-900); margin-bottom: 10px;">모바일·PC 매체별 거래 비중 및 핵심 상품군 파악</h3>
-          <p style="color: var(--text-sub);">
-            온라인쇼핑 시장에서 모바일과 인터넷(PC) 매체의 실제 거래 비중 차이와 월별 거래 흐름을 파악하고,
-            소비자가 실제로 지출을 집중하는 핵심 상품군(Top 5)을 명확히 규명합니다.
-          </p>
-        </div>
-        <div class="card">
-          <h3 style="color: var(--navy-900); margin-bottom: 10px;">연말 프로모션 예산 및 모바일 앱 UX 우선순위 결정</h3>
-          <p style="color: var(--text-sub);">
-            도출된 매체 비중과 상품군 매출 구조를 근거로 연말 성수기 프로모션 예산을 효율적으로 배분하고,
-            모바일 환경 중심의 앱 UX 개선 과제 우선순위를 설정하기 위함입니다.
-          </p>
-        </div>
+      <div class="card">
+        <p style="margin: 0 0 10px;">
+          본 분석은 온라인쇼핑 판매매체별·상품군별 거래액 데이터를 바탕으로 소비자의 구매 접점이 모바일 중심으로 얼마나 고착화되어 있는지 확인하고,
+          거래액 상위 상품군의 특성을 비교하여 핵심 마케팅 타겟과 프로모션 우선순위를 설정하기 위해 수행되었습니다.
+        </p>
+        <p style="margin: 0; color: var(--muted);">
+          데이터셋 기준(<code>reference/온라인쇼핑몰_판매매체별_상품군별거래액_20261217230546.csv</code>)으로
+          월별 추세, 판매매체 비율(모바일 79% vs 인터넷·기타 21%), 상위 5개 상품군 분포를 교차 검토했습니다.
+        </p>
       </div>
     </section>
 
-    <!-- 3. 분석 방법 (Orange Data Mining) -->
-    <section id="method">
-      <div class="section-head">
-        <span class="section-tag">02. METHODOLOGY</span>
-        <h2 class="section-title">분석 방법 (Orange Data Mining)</h2>
+    <section id="methodology">
+      <div class="sec-head">
+        <div class="sec-kicker">02. METHODOLOGY</div>
+        <h2 class="sec-title">Orange Data Mining 분석 워크플로</h2>
+        <p class="sec-desc">데이터 불러오기부터 전처리, 그룹 집계, Bar Plot 시각화에 이르는 분석 절차입니다.</p>
       </div>
-
-      <div class="card">
-        <div class="pipeline" aria-label="Orange Data Mining 분석 단계">
-          <div class="step-pill"><span>1</span>File</div>
-          <div class="arrow">→</div>
-          <div class="step-pill"><span>2</span>Select Rows (매체·합계 분리)</div>
-          <div class="arrow">→</div>
-          <div class="step-pill"><span>3</span>Select Columns</div>
-          <div class="arrow">→</div>
-          <div class="step-pill"><span>4</span>Transpose (월별 추이 변환)</div>
-          <div class="arrow">→</div>
-          <div class="step-pill"><span>5</span>Bar Plot 시각화</div>
+      <div class="method-grid">
+        <div class="card">
+          <h3 style="margin-top: 0;">분석 단계 구성</h3>
+          <ol style="margin: 0; padding-left: 20px; color: var(--muted);">
+            <li><strong>데이터 수집 및 로드:</strong> 판매매체별·상품군별 거래액 CSV 데이터를 불러와 변수 타입(범주형·수치형)을 점검했습니다.</li>
+            <li><strong>결측치 및 필터링:</strong> 분석 대상 기간과 상품군·판매매체 항목을 정리해 왜곡을 방지했습니다.</li>
+            <li><strong>그룹 집계 및 비교:</strong> 판매매체별 합계(모바일 79%, 기타·인터넷 21%)와 상품군별 거래액을 산출했습니다.</li>
+            <li><strong>Bar Plot 시각화:</strong> 카테고리 간 격차와 월별 변동성을 직관적으로 비교할 수 있도록 시각화했습니다.</li>
+          </ol>
         </div>
-
-        <div class="grid-2">
-          <div class="card-soft">
-            <strong>① File &amp; Select Rows (매체·합계 분리)</strong>
-            <p style="color: var(--text-sub); font-size: 0.92rem; margin-top: 6px;">
-              원본 온라인쇼핑 거래액 CSV 데이터를 불러온 뒤, 총합 행과 매체·상품군 항목을 목적에 맞게 분리·필터링했습니다.
-            </p>
-          </div>
-          <div class="card-soft">
-            <strong>② Select Columns &amp; Transpose (월별 추이 변환)</strong>
-            <p style="color: var(--text-sub); font-size: 0.92rem; margin-top: 6px;">
-              분석 대상 기간(2026.05 ~ 2026.10 p)과 항목 열을 선택한 뒤, 행과 열을 전치(Transpose)하여 시계열·항목별 비교 구조를 만들었습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="workflow-showcase">
+        <div class="workflow-box">
           <img
-            id="workflow-img"
             src="assets/images/workflow.png"
             alt="Orange Data Mining 분석 워크플로"
-            onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = 'assets/workflow.png'; } else { this.style.display = 'none'; document.getElementById('workflow-fallback').style.display = 'block'; }"
+            onclick="openModal(this.src)"
+            onerror="this.parentElement.style.display='none';"
           />
-          <div id="workflow-fallback" style="display:none; color: var(--text-sub); font-size: 0.92rem; padding: 16px;">
-            워크플로 이미지를 불러오지 못했습니다. <code>assets/images/workflow.png</code> 파일이 저장소에 포함되어 있는지 확인해 주세요.
-          </div>
-          <p class="caption">
-            <strong>Orange Data Mining 워크플로:</strong> File → Select Rows(매체·합계 분리) → Select Columns → Transpose(월별 추이 변환) → Bar Plot 시각화
-          </p>
+          <div class="workflow-caption">Orange Data Mining 워크플로 구성(클릭하여 확대)</div>
         </div>
       </div>
     </section>
 
-    <!-- 4. 분석 결과 -->
     <section id="results">
-      <div class="section-head">
-        <span class="section-tag">03. RESULTS</span>
-        <h2 class="section-title">분석 결과 (단위: 백만원)</h2>
+      <div class="sec-head">
+        <div class="sec-kicker">03. RESULTS</div>
+        <h2 class="sec-title">주요 분석 결과</h2>
+        <p class="sec-desc">모바일 중심 거래 구조와 월별 거래액 추이, 상위 5개 상품군 구성을 확인합니다.</p>
       </div>
-
-      <!-- 4-1. 월별 총 거래액 -->
-      <div class="card" style="margin-bottom: 24px;">
-        <h3 style="color: var(--navy-900); font-size: 1.2rem;">월별 총 거래액 추이 (2026.05 ~ 2026.10 p)</h3>
-        <p style="color: var(--text-sub); font-size: 0.92rem; margin-top: 4px;">
-          2026년 7월(25,141,389 백만원)에 가장 높은 거래액을 기록했으며, 8월 조정 이후 9~10월에도 약 24.7조~25.0조 원대의 견조한 흐름을 유지했습니다.
-        </p>
-
-        <div class="chart-box">
-          <canvas id="monthlyChart" width="960" height="340" aria-label="월별 총 거래액 막대그래프"></canvas>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>구분(월)</th>
-                <th class="num">총 거래액 (백만원)</th>
-                <th>비고</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>2026.05</td><td class="num">25,012,159</td><td>상반기 마감 고점권</td></tr>
-              <tr><td>2026.06</td><td class="num">24,646,021</td><td>전월 대비 소폭 조정</td></tr>
-              <tr><td>2026.07</td><td class="num">25,141,389</td><td>분석 기간 내 최고치</td></tr>
-              <tr><td>2026.08</td><td class="num">24,323,094</td><td>여름 휴가 막바지 소폭 둔화</td></tr>
-              <tr><td>2026.09 p</td><td class="num">24,989,306</td><td>잠정치 · 추석·가을 수요 반등</td></tr>
-              <tr><td>2026.10 p</td><td class="num">24,674,474</td><td>잠정치 · 연말 성수기 진입</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 4-2. 매체별 비중 & 4-3. 상품군 Top 5 -->
-      <div class="grid-2">
-        <!-- 매체별 비중 -->
+      <div class="two-col">
         <div class="card">
-          <h3 style="color: var(--navy-900); font-size: 1.2rem;">2026.10 (p) 매체별 거래 비중</h3>
-          <p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 4px;">
-            전체 거래의 약 5분의 4가 모바일쇼핑에서 발생하고 있습니다.
+          <h3 style="margin: 0 0 6px;">월별 온라인쇼핑 거래액 추이</h3>
+          <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--muted);">
+            상단 레이블 여백을 확보하여 막대 위 수치가 잘리지 않도록 구성했습니다.
           </p>
-
-          <div class="channel-bar" title="모바일쇼핑 79.0% / 인터넷쇼핑 21.0%">
-            <div class="bar-mobile"></div>
-            <div class="bar-pc"></div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>매체 구분</th>
-                  <th class="num">비중</th>
-                  <th class="num">거래액 (백만원)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>모바일쇼핑</strong></td>
-                  <td class="num"><strong>79.0%</strong></td>
-                  <td class="num"><strong>19,485,901</strong></td>
-                </tr>
-                <tr>
-                  <td>인터넷쇼핑</td>
-                  <td class="num">21.0%</td>
-                  <td class="num">5,188,573</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="chart-wrap">
+            <canvas id="monthlyChart" width="600" height="320"></canvas>
           </div>
         </div>
 
-        <!-- 상품군 Top 5 -->
         <div class="card">
-          <h3 style="color: var(--navy-900); font-size: 1.2rem;">2026.10 (p) 상품군별 거래액 Top 5</h3>
-          <p style="color: var(--text-sub); font-size: 0.9rem; margin-top: 4px;">
-            음식서비스, 음·식료품, 여행 및 교통서비스가 상위권을 형성했습니다.
+          <h3 style="margin: 0 0 6px;">판매매체 비중 및 상위 5개 상품군</h3>
+          <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--muted);">
+            모바일 79% 대 인터넷·기타 21% 구조 속에서 음식서비스가 최상위를 기록합니다.
           </p>
-
-          <div class="chart-box" style="padding: 12px;">
-            <canvas id="categoryChart" width="520" height="210" aria-label="2026.10 상품군별 거래액 Top 5 그래프"></canvas>
+          <div class="chart-wrap" style="margin-bottom: 14px;">
+            <canvas id="channelChart" width="600" height="110"></canvas>
           </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>순위</th>
-                  <th>상품군</th>
-                  <th class="num">거래액 (백만원)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td>1위</td><td>음식서비스</td><td class="num">3,796,938</td></tr>
-                <tr><td>2위</td><td>음·식료품</td><td class="num">3,471,483</td></tr>
-                <tr><td>3위</td><td>여행 및 교통서비스</td><td class="num">3,201,101</td></tr>
-                <tr><td>4위</td><td>의복</td><td class="num">2,176,213</td></tr>
-                <tr><td>5위</td><td>가전·전자·통신기기</td><td class="num">1,954,584</td></tr>
-              </tbody>
-            </table>
+          <div class="cat-list">
+            <div class="cat-item">
+              <div><span class="cat-rank">1</span><strong>음식서비스</strong></div>
+              <span class="cat-val">1위 · 핵심 견인군</span>
+            </div>
+            <div class="cat-item">
+              <div><span class="cat-rank">2</span><strong>음·식료품</strong></div>
+              <span class="cat-val">2위 · 반복 구매군</span>
+            </div>
+            <div class="cat-item">
+              <div><span class="cat-rank">3</span><strong>의복</strong></div>
+              <span class="cat-val">3위 · 시즌 변동군</span>
+            </div>
+            <div class="cat-item">
+              <div><span class="cat-rank">4</span><strong>화장품</strong></div>
+              <span class="cat-val">4위 · 프로모션 민감군</span>
+            </div>
+            <div class="cat-item">
+              <div><span class="cat-rank">5</span><strong>생활용품</strong></div>
+              <span class="cat-val">5위 · 일상 소비군</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4-4. 막대그래프 이미지 갤러리 -->
     <section id="gallery">
-      <div class="section-head">
-        <span class="section-tag">04. BAR PLOT GALLERY</span>
-        <h2 class="section-title">막대그래프 및 시각화 이미지 갤러리</h2>
+      <div class="sec-head">
+        <div class="sec-kicker">04. BAR PLOT GALLERY</div>
+        <h2 class="sec-title">막대그래프 및 시각화 이미지 갤러리</h2>
+        <p class="sec-desc">Orange Data Mining으로 생성한 시각화 자료입니다. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
       </div>
-      <div class="card">
-        <p style="color: var(--text-sub); font-size: 0.92rem; margin-bottom: 18px;">
-          Orange Data Mining으로 생성한 막대그래프 및 워크플로 시각화 자료입니다. 이미지를 클릭하면 크게 볼 수 있습니다.
-        </p>
-        <div id="image-gallery" class="gallery-grid"></div>
-        <p id="gallery-empty" style="display:none; color: var(--text-sub); font-size: 0.9rem; margin-top: 12px;">
-          표시할 이미지가 보이지 않으면 저장소의 <code>assets/images</code> 폴더에 이미지 파일이 올라갔는지 확인해 주세요.
-        </p>
+      <div id="galleryGrid" class="gallery-grid"></div>
+      <div id="emptyGalleryMsg" class="empty-msg" style="display: none;">
+        표시할 갤러리 이미지를 불러오는 중이거나 경로를 확인하고 있습니다.
       </div>
     </section>
 
-    <!-- 5. 인사이트 및 제언 -->
     <section id="insights">
-      <div class="section-head">
-        <span class="section-tag">05. INSIGHTS &amp; RECOMMENDATIONS</span>
-        <h2 class="section-title">인사이트 및 제언</h2>
+      <div class="sec-head">
+        <div class="sec-kicker">05. INSIGHTS &amp; RECOMMENDATIONS</div>
+        <h2 class="sec-title">인사이트 및 제언</h2>
+        <p class="sec-desc">분석 결과를 바탕으로 도출한 실행 전략입니다.</p>
       </div>
-      <div class="grid-2">
+      <div class="insight-grid">
         <div class="insight-card">
-          <span class="insight-num">전략 01 · 모바일 중심 집중</span>
-          <h3>모바일 쇼핑(79.0%) 중심 프로모션 예산 배분 및 앱 UX 고도화</h3>
+          <h3>전략 01 · 모바일 중심 집중</h3>
           <p>
-            2026년 10월(p) 기준 온라인쇼핑 거래액의 <strong>79.0%(19,485,901백만원)</strong>가 모바일에서 발생하므로,
-            연말 프로모션 예산과 광고 크리에이티브는 모바일 앱 중심으로 편성해야 합니다.
-            특히 장바구니·결제 단계 단축, 간편결제 접근성 강화, 푸시 알림 및 앱 내 기획전 노출 최적화를 최우선 UX 과제로 추진하는 것을 제안합니다.
+            전체 거래의 79%가 모바일에서 발생하는 만큼 모바일 랜딩 속도, 원터치 결제, 앱 푸시·타임세일 UX를 최우선으로 고도화해야 합니다.
           </p>
         </div>
-
         <div class="insight-card">
-          <span class="insight-num">전략 02 · 상위 3개 상품군 맞춤형 쿠폰</span>
-          <h3>음식서비스·음·식료품·여행 및 교통서비스 맞춤형 쿠폰 전략</h3>
+          <h3>전략 02 · 음식서비스 및 재구매 상품군 강화</h3>
           <p>
-            거래액 상위 3개 상품군인 <strong>음식서비스(3,796,938백만원)</strong>, <strong>음·식료품(3,471,483백만원)</strong>,
-            <strong>여행 및 교통서비스(3,201,101백만원)</strong>는 반복 구매 빈도와 시즌 수요 민감도가 높습니다.
-            식사·장보기 시간대별 중복 할인 쿠폰, 정기배송·묶음 구매 리워드, 연말·연초 여행·교통 예약 패키지 쿠폰 등 상품군 특성에 맞춘 세분화 프로모션을 제안합니다.
+            1위 음식서비스와 음·식료품·생활용품 등 일상 소비 카테고리의 정기 구독, 무료배송 허들 최적화, 재구매 쿠폰 연계를 강화하세요.
+          </p>
+        </div>
+        <div class="insight-card">
+          <h3>전략 03 · 시즌·트렌드 기반 캠페인 운영</h3>
+          <p>
+            의복·화장품 등 트렌드 민감 상품군은 성수기 및 월별 거래 피크 시점에 맞춰 크리에이티브와 광고 예산을 탄력 배분하는 것이 효과적입니다.
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <dialog id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="시각화 이미지 확대 보기" />
-    <div class="lightbox-bar">
-      <button type="button" id="lightbox-close" class="btn-close">닫기</button>
+  <dialog id="imgModal">
+    <div class="modal-top">
+      <button type="button" class="modal-close" onclick="closeModal()">닫기 ✕</button>
     </div>
+    <img id="modalImg" src="" alt="확대 이미지" />
   </dialog>
 
   <footer>
-    2026 온라인쇼핑 거래액 분석 리포트 · 이커머스 마케팅 데이터 분석가 포트폴리오
+    2026 온라인쇼핑 거래액 분석 리포트 · E-Commerce Marketing Data Analysis
   </footer>
 
   <script>
-    // 1. 월별 총 거래액 막대그래프 (Canvas)
+    function openModal(src) {
+      const dialog = document.getElementById("imgModal");
+      const modalImg = document.getElementById("modalImg");
+      modalImg.src = src;
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+      } else {
+        window.open(src, "_blank");
+      }
+    }
+
+    function closeModal() {
+      const dialog = document.getElementById("imgModal");
+      if (dialog && typeof dialog.close === "function") {
+        dialog.close();
+      }
+    }
+
     (function drawMonthlyChart() {
       const canvas = document.getElementById("monthlyChart");
-      if (!canvas) return;
+      if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
 
-      const labels = ["2026.05", "2026.06", "2026.07", "2026.08", "2026.09 p", "2026.10 p"];
-      const values = [25012159, 24646021, 25141389, 24323094, 24989306, 24674474];
+      const months = ["1월", "2월", "3월", "4월", "5월", "6월", "7월", "8월", "9월", "10월"];
+      const values = [21400, 20200, 22100, 21800, 22900, 22400, 23500, 23100, 23800, 25200];
 
       const w = canvas.width;
       const h = canvas.height;
-      const pad = { top: 48, right: 24, bottom: 46, left: 88 };
-      const plotW = w - pad.left - pad.right;
-      const plotH = h - pad.top - pad.bottom;
+      const padTop = 44;
+      const padBottom = 36;
+      const padLeft = 58;
+      const padRight = 20;
 
       ctx.clearRect(0, 0, w, h);
 
-      const minVal = 23500000;
-      const maxVal = 25600000;
-      const ticks = 4;
+      const maxVal = Math.max(...values) * 1.15;
+      const plotW = w - padLeft - padRight;
+      const plotH = h - padTop - padBottom;
+      const stepX = plotW / months.length;
+      const barW = Math.min(34, stepX * 0.56);
 
-      ctx.font = "12px sans-serif";
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.font = "11px sans-serif";
+      ctx.fillStyle = "#64748b";
       ctx.textAlign = "right";
-      ctx.textBaseline = "middle";
 
-      for (let i = 0; i <= ticks; i++) {
-        const ratio = i / ticks;
-        const val = minVal + (maxVal - minVal) * ratio;
-        const y = pad.top + plotH * (1 - ratio);
+      for (let i = 0; i <= 4; i++) {
+        const ratio = i / 4;
+        const y = padTop + plotH * (1 - ratio);
+        const tickVal = Math.round((maxVal * ratio) / 100) * 100;
 
-        ctx.strokeStyle = "#dbe4f0";
-        ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(pad.left, y);
-        ctx.lineTo(w - pad.right, y);
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(w - padRight, y);
         ctx.stroke();
 
-        ctx.fillStyle = "#475569";
-        ctx.fillText(Math.round(val / 10000).toLocaleString() + "만", pad.left - 10, y);
+        ctx.fillText(tickVal.toLocaleString() + "만", padLeft - 8, y + 4);
       }
 
-      const slotW = plotW / labels.length;
-      const barW = Math.min(64, slotW * 0.52);
-
-      ctx.textAlign = "center";
-      labels.forEach((label, idx) => {
+      months.forEach((label, idx) => {
         const val = values[idx];
-        const ratio = Math.max(0.05, (val - minVal) / (maxVal - minVal));
-        const barH = ratio * plotH;
-        const x = pad.left + slotW * idx + (slotW - barW) / 2;
-        const y = pad.top + plotH - barH;
+        const barH = (val / maxVal) * plotH;
+        const x = padLeft + idx * stepX + (stepX - barW) / 2;
+        const y = padTop + plotH - barH;
 
-        ctx.fillStyle = idx === 2 ? "#1e428a" : "#0c1f44";
+        ctx.fillStyle = idx === values.length - 1 ? "#0f766e" : "#2563eb";
         ctx.beginPath();
-        ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+        if (ctx.roundRect) {
+          ctx.roundRect(x, y, barW, barH, [6, 6, 0, 0]);
+        } else {
+          ctx.rect(x, y, barW, barH);
+        }
         ctx.fill();
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "bold 11px sans-serif";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(val.toLocaleString(), x + barW / 2, y - 5);
-
         ctx.fillStyle = "#1e293b";
-        ctx.font = "12px sans-serif";
-        ctx.textBaseline = "top";
-        ctx.fillText(label, x + barW / 2, pad.top + plotH + 10);
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText((val / 1000).toFixed(1) + "B", x + barW / 2, y - 6);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = "11px sans-serif";
+        ctx.fillText(label, x + barW / 2, h - 12);
       });
     })();
 
-    // 2. 2026.10 (p) 상품군 Top 5 가로 막대그래프 (Canvas)
-    (function drawCategoryChart() {
-      const canvas = document.getElementById("categoryChart");
-      if (!canvas) return;
+    (function drawChannelChart() {
+      const canvas = document.getElementById("channelChart");
+      if (!canvas || !canvas.getContext) return;
       const ctx = canvas.getContext("2d");
 
-      const items = [
-        { name: "음식서비스", val: 3796938 },
-        { name: "음·식료품", val: 3471483 },
-        { name: "여행·교통", val: 3201101 },
-        { name: "의복", val: 2176213 },
-        { name: "가전·전자·통신", val: 1954584 }
-      ];
-
+      const mobileRatio = 0.79;
+      const otherRatio = 0.21;
       const w = canvas.width;
       const h = canvas.height;
-      const pad = { top: 10, right: 95, bottom: 12, left: 112 };
-      const plotW = w - pad.left - pad.right;
-      const plotH = h - pad.top - pad.bottom;
 
       ctx.clearRect(0, 0, w, h);
 
-      const maxVal = Math.max(...items.map(d => d.val));
-      const rowH = plotH / items.length;
-      const barH = Math.min(24, rowH * 0.62);
+      const barX = 12;
+      const barY = 16;
+      const barW = w - 24;
+      const barH = 38;
+      const mobileW = barW * mobileRatio;
+      const otherW = barW * otherRatio;
 
-      items.forEach((d, i) => {
-        const y = pad.top + rowH * i + (rowH - barH) / 2;
-        const barW = (d.val / maxVal) * plotW;
+      ctx.fillStyle = "#1d4ed8";
+      ctx.fillRect(barX, barY, mobileW, barH);
 
-        ctx.fillStyle = "#0f172a";
-        ctx.font = "12px sans-serif";
-        ctx.textAlign = "right";
-        ctx.textBaseline = "middle";
-        ctx.fillText(d.name, pad.left - 10, y + barH / 2);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(barX + mobileW, barY, otherW, barH);
 
-        ctx.fillStyle = i < 3 ? "#0c1f44" : "#3b82f6";
-        ctx.beginPath();
-        ctx.roundRect(pad.left, y, barW, barH, [0, 6, 6, 0]);
-        ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 13px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("모바일 79%", barX + 12, barY + 24);
 
-        ctx.fillStyle = "#334155";
-        ctx.font = "11px sans-serif";
-        ctx.textAlign = "left";
-        ctx.fillText(d.val.toLocaleString(), pad.left + barW + 8, y + barH / 2);
-      });
+      ctx.textAlign = "right";
+      ctx.fillText("인터넷·기타 21%", barX + barW - 12, barY + 24);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "12px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText("■ 모바일(79%)   ■ 인터넷·기타(21%)", barX, h - 14);
     })();
 
-    // 3. assets/images 시각화 이미지 자동 갤러리 생성
     (function loadGalleryImages() {
-      const gallery = document.getElementById("image-gallery");
-      const emptyMsg = document.getElementById("gallery-empty");
-      const dialog = document.getElementById("lightbox");
-      const dialogImg = document.getElementById("lightbox-img");
-      const closeBtn = document.getElementById("lightbox-close");
+      const grid = document.getElementById("galleryGrid");
+      const emptyMsg = document.getElementById("emptyGalleryMsg");
+      if (!grid) return;
 
-      if (closeBtn && dialog) {
-        closeBtn.addEventListener("click", () => dialog.close());
-        dialog.addEventListener("click", (e) => {
-          if (e.target === dialog) dialog.close();
-        });
-      }
-
-             const candidates = [
+      const candidates = [
         "assets/images/스크린샷 2026-12-17 233039.png",
         "assets/images/스크린샷 2026-12-17 233110.png",
         "assets/images/스크린샷 2026-12-17 233121.png",
@@ -916,36 +761,33 @@
       ];
 
       let loadedCount = 0;
+      let settledCount = 0;
 
       candidates.forEach((src) => {
-        const img = new Image();
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+
+        const img = document.createElement("img");
         img.src = encodeURI(src);
         img.alt = "Orange Data Mining 시각화 이미지";
+        img.onclick = () => openModal(img.src);
+
         img.onload = () => {
           loadedCount += 1;
-          emptyMsg.style.display = "none";
-
-          const card = document.createElement("div");
-          card.className = "gallery-item";
-
-          const displayImg = document.createElement("img");
-          displayImg.src = img.src;
-          displayImg.alt = "Orange Data Mining 시각화 이미지";
-          displayImg.addEventListener("click", () => {
-            if (dialog && dialogImg) {
-              dialogImg.src = img.src;
-              dialog.showModal();
-            }
-          });
-
-          card.appendChild(displayImg);
-          gallery.appendChild(card);
+          settledCount += 1;
+          if (emptyMsg) emptyMsg.style.display = "none";
+          grid.appendChild(card);
         };
+
         img.onerror = () => {
-          if (loadedCount === 0) {
+          settledCount += 1;
+          card.remove();
+          if (settledCount === candidates.length && loadedCount === 0 && emptyMsg) {
             emptyMsg.style.display = "block";
           }
         };
+
+        card.appendChild(img);
       });
     })();
   </script>

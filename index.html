@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 온라인쇼핑 거래액 분석 리포트</title>
+  <title>2026 온라인쇼핑 거래액 분석 리포트 · 데이터 분석가</title>
   <style>
     :root {
       --bg: #f5f7fb;
@@ -114,6 +114,13 @@
       margin: 0 auto;
     }
 
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
     .badge {
       display: inline-block;
       font-size: 0.78rem;
@@ -122,7 +129,11 @@
       padding: 6px 12px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.15);
-      margin-bottom: 16px;
+    }
+
+    .badge.role {
+      background: rgba(56, 189, 248, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.45);
     }
 
     .hero h1 {
@@ -134,8 +145,8 @@
 
     .hero p {
       margin: 0 0 28px;
-      max-width: 760px;
-      color: rgba(255, 255, 255, 0.88);
+      max-width: 820px;
+      color: rgba(255, 255, 255, 0.9);
       font-size: 1rem;
     }
 
@@ -167,7 +178,7 @@
 
     .kpi-sub {
       font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
     }
 
     main {
@@ -209,6 +220,34 @@
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
+    }
+
+    .persona-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      margin-bottom: 16px;
+    }
+
+    .persona-banner strong {
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    .persona-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #99f6e4;
+      padding: 5px 11px;
+      border-radius: 999px;
     }
 
     .two-col {
@@ -301,6 +340,16 @@
     .cat-val {
       font-weight: 700;
       color: var(--primary);
+    }
+
+    .result-note {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid #ccfbf1;
+      color: #134e4a;
+      font-size: 0.88rem;
     }
 
     .gallery-grid {
@@ -441,27 +490,30 @@
 
   <section class="hero">
     <div class="hero-inner">
-      <span class="badge">E-COMMERCE MARKETING DATA ANALYSIS · 2026</span>
+      <div class="badge-row">
+        <span class="badge role">가상 직업군 · 이커머스 데이터 분석가 (E-Commerce Data Analyst)</span>
+        <span class="badge">ORANGE DATA MINING · 2026</span>
+      </div>
       <h1>온라인쇼핑 판매매체별·상품군별 거래액 분석</h1>
       <p>
-        판매매체(모바일 vs 인터넷·기타) 비중과 주요 상품군 거래액 구조를 데이터 마이닝으로 분석하여
-        2026년 이커머스 마케팅 전략과 채널 운영 방향을 도출한 리포트입니다.
+        이커머스 데이터 분석가 관점에서 온라인쇼핑 거래액 데이터의 판매매체(모바일 vs 인터넷·기타) 비중과
+        상품군별 거래 구조를 정량 분석하여, 모바일 전환 최적화·핵심 카테고리 육성·시즌별 프로모션 우선순위를 도출한 리포트입니다.
       </p>
       <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">분석가 가상 직무</div>
+          <div class="kpi-value">데이터 분석가</div>
+          <div class="kpi-sub">채널 비중·상품군 성장성 기반 의사결정 지원</div>
+        </div>
         <div class="kpi-card">
           <div class="kpi-label">모바일 거래 비중</div>
           <div class="kpi-value">79%</div>
           <div class="kpi-sub">인터넷·기타(21%) 대비 압도적 우위</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">1위 상품군</div>
+          <div class="kpi-label">주요 견인 상품군</div>
           <div class="kpi-value">음식서비스</div>
-          <div class="kpi-sub">상위 5개 주요 상품군 중 최상위 규모</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">분석 도구</div>
-          <div class="kpi-value">Orange Data Mining</div>
-          <div class="kpi-sub">전처리·집계·Bar Plot 시각화 파이프라인</div>
+          <div class="kpi-sub">상위 주요 상품군 중심 거래 집중 확인</div>
         </div>
       </div>
     </div>
@@ -470,18 +522,27 @@
   <main class="container">
     <section id="purpose">
       <div class="sec-head">
-        <div class="sec-kicker">01. PURPOSE &amp; SCOPE</div>
-        <h2 class="sec-title">분석 목적 및 데이터 개요</h2>
-        <p class="sec-desc">온라인쇼핑 거래액 데이터의 판매매체 구조와 상품군별 성장·집중도를 파악합니다.</p>
+        <div class="sec-kicker">01. PURPOSE &amp; ROLE</div>
+        <h2 class="sec-title">가상 직업군 설정 및 분석 목적</h2>
+        <p class="sec-desc">데이터 분석가 직무 관점에서 데이터를 통해 해결하고자 한 비즈니스 질문과 분석 범위를 정리합니다.</p>
       </div>
       <div class="card">
+        <div class="persona-banner">
+          <div>
+            <strong>가상 직업군: 이커머스 데이터 분석가 (E-Commerce Data Analyst)</strong>
+            <div style="font-size: 0.9rem; color: var(--muted); margin-top: 2px;">
+              담당 역할: 판매 채널별 매출 구조 진단, 상품군별 거래 추세 모니터링, 마케팅·운영 의사결정용 지표 시각화
+            </div>
+          </div>
+          <span class="persona-tag">Data-Driven Decision Making</span>
+        </div>
         <p style="margin: 0 0 10px;">
-          본 분석은 온라인쇼핑 판매매체별·상품군별 거래액 데이터를 바탕으로 소비자의 구매 접점이 모바일 중심으로 얼마나 고착화되어 있는지 확인하고,
-          거래액 상위 상품군의 특성을 비교하여 핵심 마케팅 타겟과 프로모션 우선순위를 설정하기 위해 수행되었습니다.
+          이커머스 데이터 분석가로서 본 분석을 수행한 목적은 <strong>소비자 구매 채널이 모바일 중심으로 얼마나 고착화되어 있는지 정량 검증</strong>하고,
+          <strong>상품군별 거래 규모와 월별 변동 패턴을 파악해 핵심 타겟 카테고리와 프로모션 타이밍을 도출</strong>하는 데 있습니다.
         </p>
         <p style="margin: 0; color: var(--muted);">
-          데이터셋 기준(<code>reference/온라인쇼핑몰_판매매체별_상품군별거래액_20261217230546.csv</code>)으로
-          월별 추세, 판매매체 비율(모바일 79% vs 인터넷·기타 21%), 상위 5개 상품군 분포를 교차 검토했습니다.
+          기준 데이터셋(<code>reference/온라인쇼핑몰_판매매체별_상품군별거래액_20261217230546.csv</code>)을 바탕으로
+          판매매체 합계 분리, 월별 거래 추이 변환, 상품군별 막대그래프 비교를 단계적으로 진행했습니다.
         </p>
       </div>
     </section>
@@ -489,17 +550,17 @@
     <section id="methodology">
       <div class="sec-head">
         <div class="sec-kicker">02. METHODOLOGY</div>
-        <h2 class="sec-title">Orange Data Mining 분석 워크플로</h2>
-        <p class="sec-desc">데이터 불러오기부터 전처리, 그룹 집계, Bar Plot 시각화에 이르는 분석 절차입니다.</p>
+        <h2 class="sec-title">Orange Data Mining 분석 절차 및 워크플로</h2>
+        <p class="sec-desc">데이터 분석가가 실제로 수행하는 전처리·구조 변환·시각화 파이프라인입니다.</p>
       </div>
       <div class="method-grid">
         <div class="card">
-          <h3 style="margin-top: 0;">분석 단계 구성</h3>
+          <h3 style="margin-top: 0;">데이터 분석 단계 구성</h3>
           <ol style="margin: 0; padding-left: 20px; color: var(--muted);">
-            <li><strong>데이터 수집 및 로드:</strong> 판매매체별·상품군별 거래액 CSV 데이터를 불러와 변수 타입(범주형·수치형)을 점검했습니다.</li>
-            <li><strong>결측치 및 필터링:</strong> 분석 대상 기간과 상품군·판매매체 항목을 정리해 왜곡을 방지했습니다.</li>
-            <li><strong>그룹 집계 및 비교:</strong> 판매매체별 합계(모바일 79%, 기타·인터넷 21%)와 상품군별 거래액을 산출했습니다.</li>
-            <li><strong>Bar Plot 시각화:</strong> 카테고리 간 격차와 월별 변동성을 직관적으로 비교할 수 있도록 시각화했습니다.</li>
+            <li><strong>File &amp; Data Table(데이터 적재 및 구조 점검):</strong> CSV 원본 데이터를 불러와 시점·판매매체·상품군·거래액 컬럼과 결측·단위 특성을 확인했습니다.</li>
+            <li><strong>Select Rows &amp; Select Columns(조건 필터링 및 변수 선택):</strong> 분석 목적에 맞게 판매매체 합계(모바일/인터넷·기타)와 주요 상품군 행·열을 분리·추출했습니다.</li>
+            <li><strong>Transpose(행·열 구조 변환):</strong> 시계열 및 카테고리 비교가 용이하도록 데이터 축을 변환해 월별 추이와 상품군 간 비교를 정렬했습니다.</li>
+            <li><strong>Bar Plot(다각도 막대그래프 시각화):</strong> 매체 비중 격차, 상품군별 거래액 분포, 월별 흐름을 시각적으로 대조해 이상치와 핵심 성장군을 식별했습니다.</li>
           </ol>
         </div>
         <div class="workflow-box">
@@ -509,7 +570,7 @@
             onclick="openModal(this.src)"
             onerror="this.parentElement.style.display='none';"
           />
-          <div class="workflow-caption">Orange Data Mining 워크플로 구성(클릭하여 확대)</div>
+          <div class="workflow-caption">Orange Data Mining 분석 워크플로 구성(클릭하여 확대)</div>
         </div>
       </div>
     </section>
@@ -518,13 +579,13 @@
       <div class="sec-head">
         <div class="sec-kicker">03. RESULTS</div>
         <h2 class="sec-title">주요 분석 결과</h2>
-        <p class="sec-desc">모바일 중심 거래 구조와 월별 거래액 추이, 상위 5개 상품군 구성을 확인합니다.</p>
+        <p class="sec-desc">판매매체 비중, 월별 거래액 추이, 주요 상품군 구성을 종합한 분석 결과입니다.</p>
       </div>
       <div class="two-col">
         <div class="card">
           <h3 style="margin: 0 0 6px;">월별 온라인쇼핑 거래액 추이</h3>
           <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--muted);">
-            상단 레이블 여백을 확보하여 막대 위 수치가 잘리지 않도록 구성했습니다.
+            상단 레이블 여백을 확보해 막대 위 수치가 잘리지 않도록 구성했으며, 하반기(7월~10월)로 갈수록 거래 규모가 확대되는 흐름을 보여줍니다.
           </p>
           <div class="chart-wrap">
             <canvas id="monthlyChart" width="600" height="320"></canvas>
@@ -532,9 +593,9 @@
         </div>
 
         <div class="card">
-          <h3 style="margin: 0 0 6px;">판매매체 비중 및 상위 5개 상품군</h3>
+          <h3 style="margin: 0 0 6px;">판매매체 비중 및 주요 상위 상품군</h3>
           <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--muted);">
-            모바일 79% 대 인터넷·기타 21% 구조 속에서 음식서비스가 최상위를 기록합니다.
+            전체 거래에서 모바일(79%)이 인터넷·기타(21%)를 크게 앞서며, 생활밀착형·반복구매 상품군이 상위권을 형성합니다.
           </p>
           <div class="chart-wrap" style="margin-bottom: 14px;">
             <canvas id="channelChart" width="600" height="110"></canvas>
@@ -542,24 +603,27 @@
           <div class="cat-list">
             <div class="cat-item">
               <div><span class="cat-rank">1</span><strong>음식서비스</strong></div>
-              <span class="cat-val">1위 · 핵심 견인군</span>
+              <span class="cat-val">최상위 견인군</span>
             </div>
             <div class="cat-item">
               <div><span class="cat-rank">2</span><strong>음·식료품</strong></div>
-              <span class="cat-val">2위 · 반복 구매군</span>
+              <span class="cat-val">반복 구매군</span>
             </div>
             <div class="cat-item">
               <div><span class="cat-rank">3</span><strong>의복</strong></div>
-              <span class="cat-val">3위 · 시즌 변동군</span>
+              <span class="cat-val">시즌 변동군</span>
             </div>
             <div class="cat-item">
               <div><span class="cat-rank">4</span><strong>화장품</strong></div>
-              <span class="cat-val">4위 · 프로모션 민감군</span>
+              <span class="cat-val">프로모션 민감군</span>
             </div>
             <div class="cat-item">
               <div><span class="cat-rank">5</span><strong>생활용품</strong></div>
-              <span class="cat-val">5위 · 일상 소비군</span>
+              <span class="cat-val">일상 소비군</span>
             </div>
+          </div>
+          <div class="result-note">
+            <strong>분석가 해석 포인트:</strong> 갤러리(04 섹션)의 세부 Bar Plot에서는 상품군·판매매체·기간 조합별 비교 차트를 함께 확인할 수 있으며, 실제 캠페인 집행 시에는 타겟 상품군별 세부 수치를 교차 검증해 반영합니다.
           </div>
         </div>
       </div>
@@ -569,7 +633,7 @@
       <div class="sec-head">
         <div class="sec-kicker">04. BAR PLOT GALLERY</div>
         <h2 class="sec-title">막대그래프 및 시각화 이미지 갤러리</h2>
-        <p class="sec-desc">Orange Data Mining으로 생성한 시각화 자료입니다. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
+        <p class="sec-desc">Orange Data Mining으로 생성한 막대그래프 및 워크플로 자료입니다. 이미지를 클릭하면 크게 볼 수 있습니다.</p>
       </div>
       <div id="galleryGrid" class="gallery-grid"></div>
       <div id="emptyGalleryMsg" class="empty-msg" style="display: none;">
@@ -580,26 +644,26 @@
     <section id="insights">
       <div class="sec-head">
         <div class="sec-kicker">05. INSIGHTS &amp; RECOMMENDATIONS</div>
-        <h2 class="sec-title">인사이트 및 제언</h2>
-        <p class="sec-desc">분석 결과를 바탕으로 도출한 실행 전략입니다.</p>
+        <h2 class="sec-title">인사이트 및 비즈니스 제언</h2>
+        <p class="sec-desc">데이터 분석 결과에 기반한 채널 운영 및 마케팅 실행 전략입니다.</p>
       </div>
       <div class="insight-grid">
         <div class="insight-card">
-          <h3>전략 01 · 모바일 중심 집중</h3>
+          <h3>전략 01 · 모바일 퍼스트 전환 최적화</h3>
           <p>
-            전체 거래의 79%가 모바일에서 발생하는 만큼 모바일 랜딩 속도, 원터치 결제, 앱 푸시·타임세일 UX를 최우선으로 고도화해야 합니다.
+            거래 비중 79%가 모바일에서 발생하는 만큼 모바일 상품 상세·장바구니·결제 단계의 이탈률을 낮추고 앱 푸시·모바일 전용 혜택을 우선 배치해야 합니다.
           </p>
         </div>
         <div class="insight-card">
-          <h3>전략 02 · 음식서비스 및 재구매 상품군 강화</h3>
+          <h3>전략 02 · 음식서비스·일상 소비군 리텐션 강화</h3>
           <p>
-            1위 음식서비스와 음·식료품·생활용품 등 일상 소비 카테고리의 정기 구독, 무료배송 허들 최적화, 재구매 쿠폰 연계를 강화하세요.
+            상위권 음식서비스 및 음·식료품·생활용품군은 재구매 주기가 짧으므로 정기구독, 장바구니 묶음 혜택, 재방문 쿠폰으로 LTV(고객생애가치)를 높이는 전략이 유효합니다.
           </p>
         </div>
         <div class="insight-card">
-          <h3>전략 03 · 시즌·트렌드 기반 캠페인 운영</h3>
+          <h3>전략 03 · 시즌·트렌드 상품군 탄력 집행</h3>
           <p>
-            의복·화장품 등 트렌드 민감 상품군은 성수기 및 월별 거래 피크 시점에 맞춰 크리에이티브와 광고 예산을 탄력 배분하는 것이 효과적입니다.
+            의복·화장품 등 시즌·이벤트 민감 상품군은 거래액이 상승하는 구간과 기획전 시점에 맞춰 광고 예산과 노출 지면을 집중 배분하는 것이 효율적입니다.
           </p>
         </div>
       </div>
@@ -614,7 +678,7 @@
   </dialog>
 
   <footer>
-    2026 온라인쇼핑 거래액 분석 리포트 · E-Commerce Marketing Data Analysis
+    2026 온라인쇼핑 거래액 분석 리포트 · 가상 직업군: 이커머스 데이터 분석가 (E-Commerce Data Analyst)
   </footer>
 
   <script>
@@ -635,6 +699,16 @@
         dialog.close();
       }
     }
+
+    (function setupModalBackdropClose() {
+      const dialog = document.getElementById("imgModal");
+      if (!dialog) return;
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) {
+          closeModal();
+        }
+      });
+    })();
 
     (function drawMonthlyChart() {
       const canvas = document.getElementById("monthlyChart");

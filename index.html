@@ -230,14 +230,8 @@
       gap: 20px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
     @media (max-width: 900px) {
-      .grid-2, .grid-3 {
+      .grid-2 {
         grid-template-columns: 1fr;
       }
     }
@@ -385,15 +379,7 @@
       height: auto;
       display: block;
       background: var(--bg-soft);
-    }
-
-    .gallery-meta {
-      padding: 12px 14px;
-      font-size: 0.85rem;
-      color: var(--navy-900);
-      font-weight: 600;
-      word-break: break-all;
-      border-top: 1px solid var(--border-light);
+      cursor: zoom-in;
     }
 
     /* 인사이트 카드 */
@@ -456,7 +442,7 @@
 
     .lightbox-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       gap: 12px;
       font-size: 0.9rem;
@@ -603,10 +589,10 @@
             id="workflow-img"
             src="assets/images/workflow.png"
             alt="Orange Data Mining 분석 워크플로"
-            onerror="this.style.display='none'; document.getElementById('workflow-fallback').style.display='block';"
+            onerror="if (!this.dataset.triedAlt) { this.dataset.triedAlt = '1'; this.src = 'assets/workflow.png'; } else { this.style.display = 'none'; document.getElementById('workflow-fallback').style.display = 'block'; }"
           />
           <div id="workflow-fallback" style="display:none; color: var(--text-sub); font-size: 0.92rem; padding: 16px;">
-            <code>assets/images/workflow.png</code> 파일이 아직 없거나 다른 이름이면 아래 갤러리에서 워크플로 이미지를 확인해 주세요.
+            워크플로 이미지를 불러오지 못했습니다. <code>assets/images/workflow.png</code> 파일이 저장소에 포함되어 있는지 확인해 주세요.
           </div>
           <p class="caption">
             <strong>Orange Data Mining 워크플로:</strong> File → Select Rows(매체·합계 분리) → Select Columns → Transpose(월별 추이 변환) → Bar Plot 시각화
@@ -630,7 +616,7 @@
         </p>
 
         <div class="chart-box">
-          <canvas id="monthlyChart" width="960" height="320" aria-label="월별 총 거래액 막대그래프"></canvas>
+          <canvas id="monthlyChart" width="960" height="340" aria-label="월별 총 거래액 막대그래프"></canvas>
         </div>
 
         <div class="table-wrap">
@@ -734,11 +720,11 @@
       </div>
       <div class="card">
         <p style="color: var(--text-sub); font-size: 0.92rem; margin-bottom: 18px;">
-          <code>assets/images</code> 및 <code>assets</code> 폴더에 업로드된 Orange Data Mining 막대그래프·워크플로 이미지를 자동으로 불러옵니다. 이미지를 클릭하면 크게 볼 수 있습니다.
+          Orange Data Mining으로 생성한 막대그래프 및 워크플로 시각화 자료입니다. 이미지를 클릭하면 크게 볼 수 있습니다.
         </p>
         <div id="image-gallery" class="gallery-grid"></div>
         <p id="gallery-empty" style="display:none; color: var(--text-sub); font-size: 0.9rem; margin-top: 12px;">
-          표시할 이미지가 보이지 않으면 저장소의 <code>assets/images</code> 폴더에 PNG/JPG 파일이 push 되었는지 확인해 주세요.
+          표시할 이미지가 보이지 않으면 저장소의 <code>assets/images</code> 폴더에 이미지 파일이 올라갔는지 확인해 주세요.
         </p>
       </div>
     </section>
@@ -774,9 +760,8 @@
   </main>
 
   <dialog id="lightbox" class="lightbox">
-    <img id="lightbox-img" src="" alt="" />
+    <img id="lightbox-img" src="" alt="시각화 이미지 확대 보기" />
     <div class="lightbox-bar">
-      <span id="lightbox-caption"></span>
       <button type="button" id="lightbox-close" class="btn-close">닫기</button>
     </div>
   </dialog>
@@ -797,14 +782,14 @@
 
       const w = canvas.width;
       const h = canvas.height;
-      const pad = { top: 34, right: 24, bottom: 46, left: 86 };
+      const pad = { top: 48, right: 24, bottom: 46, left: 88 };
       const plotW = w - pad.left - pad.right;
       const plotH = h - pad.top - pad.bottom;
 
       ctx.clearRect(0, 0, w, h);
 
       const minVal = 23500000;
-      const maxVal = 25500000;
+      const maxVal = 25600000;
       const ticks = 4;
 
       ctx.font = "12px sans-serif";
@@ -903,13 +888,12 @@
       });
     })();
 
-    // 3. assets/images 및 assets 이미지 자동 갤러리 생성
+    // 3. assets/images 시각화 이미지 자동 갤러리 생성
     (function loadGalleryImages() {
       const gallery = document.getElementById("image-gallery");
       const emptyMsg = document.getElementById("gallery-empty");
       const dialog = document.getElementById("lightbox");
       const dialogImg = document.getElementById("lightbox-img");
-      const dialogCaption = document.getElementById("lightbox-caption");
       const closeBtn = document.getElementById("lightbox-close");
 
       if (closeBtn && dialog) {
@@ -919,14 +903,10 @@
         });
       }
 
-      // 기본 후보 목록 (workflow 및 스크린샷 파일명 패턴)
       const candidates = [
-        "assets/images/workflow.png",
-        "assets/workflow.png",
         "assets/images/스크린샷 2026-12-17 233138.png",
         "assets/images/스크린샷 2026-12-17 233148.png",
-        "assets/스크린샷 2026-12-17 233138.png",
-        "assets/스크린샷 2026-12-17 233148.png"
+        "assets/images/workflow.png"
       ];
 
       let loadedCount = 0;
@@ -934,7 +914,7 @@
       candidates.forEach((src) => {
         const img = new Image();
         img.src = encodeURI(src);
-        img.alt = src;
+        img.alt = "Orange Data Mining 시각화 이미지";
         img.onload = () => {
           loadedCount += 1;
           emptyMsg.style.display = "none";
@@ -944,22 +924,15 @@
 
           const displayImg = document.createElement("img");
           displayImg.src = img.src;
-          displayImg.alt = src;
-          displayImg.style.cursor = "zoom-in";
+          displayImg.alt = "Orange Data Mining 시각화 이미지";
           displayImg.addEventListener("click", () => {
-            if (dialog && dialogImg && dialogCaption) {
+            if (dialog && dialogImg) {
               dialogImg.src = img.src;
-              dialogCaption.textContent = src;
               dialog.showModal();
             }
           });
 
-          const meta = document.createElement("div");
-          meta.className = "gallery-meta";
-          meta.textContent = src;
-
           card.appendChild(displayImg);
-          card.appendChild(meta);
           gallery.appendChild(card);
         };
         img.onerror = () => {
